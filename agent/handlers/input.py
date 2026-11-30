@@ -68,3 +68,23 @@ def validar_teclado(args):
             raise ValueError("Cada tecla deve ter um nome não vazio.")
 
     return "combo", teclas
+
+def mover_mouse(args):
+    import ctypes
+    from ctypes import wintypes
+
+    x, y, absoluto = validar_movimento(args)
+
+    if absoluto:
+        destino_x, destino_y = x, y
+    else:
+        posicao = wintypes.POINT()
+        if not ctypes.windll.user32.GetCursorPos(ctypes.byref(posicao)):
+            raise ctypes.WinError()
+
+        destino_x, destino_y = calcular_destino(
+            posicao.x, posicao.y, x, y, absoluto=False
+        )
+
+    if not ctypes.windll.user32.SetCursorPos(destino_x, destino_y):
+        raise ctypes.WinError()
