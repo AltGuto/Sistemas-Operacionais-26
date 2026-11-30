@@ -1,0 +1,70 @@
+def calcular_destino(x_atual, y_atual, x, y, absoluto):
+    if absoluto:
+        return x, y
+
+    return x_atual + x, y_atual + y
+
+def validar_clique(args):
+    if not isinstance(args, dict):
+        raise ValueError("Os argumentos do clique devem ser um dicionário.")
+
+    botao = args.get("button")
+    if botao not in ("left", "right", "middle"):
+        raise ValueError("O botão deve ser left, right ou middle.")
+
+    duplo = args.get("double")
+    if not isinstance(duplo, bool):
+        raise ValueError("O campo double deve ser True ou False.")
+
+    return botao, duplo
+
+def validar_rolagem(args):
+    if not isinstance(args, dict):
+        raise ValueError("Os argumentos da rolagem devem ser um dicionário.")
+
+    dx = args.get("dx")
+    dy = args.get("dy")
+
+    if type(dx) is not int or type(dy) is not int:
+        raise ValueError("Os campos dx e dy devem ser números inteiros.")
+
+    return dx, dy
+
+def validar_movimento(args):
+    if not isinstance(args, dict):
+        raise ValueError("Os argumentos do movimento devem ser um dicionário.")
+
+    x = args.get("x")
+    y = args.get("y")
+    absoluto = args.get("abs")
+
+    if type(x) is not int or type(y) is not int:
+        raise ValueError("Os campos x e y devem ser números inteiros.")
+
+    if not isinstance(absoluto, bool):
+        raise ValueError("O campo abs deve ser True ou False.")
+
+    return x, y, absoluto
+
+def validar_teclado(args):
+    if not isinstance(args, dict):
+        raise ValueError("Os argumentos do teclado devem ser um dicionário.")
+
+    if ("text" in args) == ("combo" in args):
+        raise ValueError("Informe apenas um dos campos: text ou combo.")
+
+    if "text" in args:
+        texto = args["text"]
+        if not isinstance(texto, str) or texto == "":
+            raise ValueError("O campo text deve conter um texto não vazio.")
+        return "text", texto
+
+    teclas = args["combo"]
+    if not isinstance(teclas, list) or not teclas:
+        raise ValueError("O campo combo deve conter uma lista de teclas.")
+
+    for tecla in teclas:
+        if not isinstance(tecla, str) or not tecla.strip():
+            raise ValueError("Cada tecla deve ter um nome não vazio.")
+
+    return "combo", teclas
