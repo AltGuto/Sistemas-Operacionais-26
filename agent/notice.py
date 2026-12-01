@@ -4,6 +4,7 @@ import tkinter as tk
 import sys
 from ctypes import wintypes
 from tkinter import ttk
+from agent.main import AgentServer
 
 encerrar = threading.Event()
 falha_no_atalho = threading.Event()
@@ -27,10 +28,13 @@ def aguardar_atalho():
     finally:
         windows.UnregisterHotKey(None, 1)
 
+def encerrar_demonstracao():
+    servidor.stop()
+    janela.destroy()
 
 def verificar_atalho():
     if encerrar.is_set():
-        janela.destroy()
+        encerrar_demonstracao()
         return
 
     if falha_no_atalho.is_set():
@@ -66,7 +70,7 @@ ttk.Label(
 ttk.Button(
     painel,
     text="Encerrar demonstração",
-    command=janela.destroy,
+        command=encerrar_demonstracao,
 ).pack(anchor="w")
 
 texto_atalho = ttk.Label(painel, text="Atalho para encerrar: Ctrl + Shift + F9")
@@ -74,4 +78,16 @@ texto_atalho.pack(anchor="w", pady=(8, 0))
 
 threading.Thread(target=aguardar_atalho, daemon=True).start()
 verificar_atalho()
-janela.mainloop()
+servidor = AgentServer(host="127.0.0.1", port=0)
+endereco, porta = servidor.start()
+print(f"Servidor de teste iniciado em {endereco}:{porta}")
+janela.protocol("WM_DELETE_WINDOW", encerrar_demonstracao)
+
+try:
+    janela.mainloop()
+finally:
+    servidor.stop()
+    if servidor.wait_closed(timeout=3):
+        print("Servidor encerrado.")
+    else:
+        print("O servidor ainda está encerrando.")
