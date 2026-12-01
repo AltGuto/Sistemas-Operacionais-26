@@ -44,8 +44,18 @@ No terminal, testei os dois formatos de pedido da função validar_teclado. Com 
 
 No arquivo teste_erro_teclado.py, coloquei dois pedidos em sequência. O primeiro continha text e combo juntos. O programa capturou o erro e exibiu o motivo da recusa. Em seguida, aceitou o segundo pedido e mostrou “Pedido aceito: text Trabalho de SO”. Os dois resultados apareceram na mesma execução, sem precisar reiniciar o teste.
 
+4.1. Execução da digitação e do Ctrl + A no Bloco de Notas
+
+Testei a digitação automática da frase “Trabalho de SO” no Bloco de Notas do Windows. Em uma tentativa, o final da frase apareceu como “OO”. Repeti o teste em uma aba vazia, com uma pausa de 0,15 segundo entre os caracteres. Dessa vez, a frase apareceu corretamente. Também testei a combinação Ctrl + A usando o Ctrl esquerdo e a tecla A. O texto inteiro ficou selecionado.
+
+Depois, testei a função executar_teclado de agent/handlers/input.py. Abri uma aba vazia no Bloco de Notas e executei pelo terminal dois pedidos em sequência. O primeiro usou text='Trabalho de SO'. Um segundo depois, o segundo usou combo=['ctrl', 'a'].
+
+A função digitou “Trabalho de SO” e selecionou a frase automaticamente. A barra inferior do Bloco de Notas indicou que os 14 caracteres estavam selecionados. O terminal voltou a aceitar comandos após o teste.
+
 Resultado dos testes
 
-No computador local, confirmei que o aviso permaneceu visível, que o botão e o atalho encerraram a demonstração e que o cursor se moveu nos modos absoluto e relativo. A janela identificou as ações de mouse e teclado, e a página de teste registrou os quatro sentidos de rolagem gerados pela função do projeto. As funções de validação aceitaram os pedidos válidos e recusaram os casos inválidos testados. No teste de teclado, o programa processou um pedido válido após recusar o anterior.
+No computador local, confirmei que o aviso permaneceu visível, que o botão e o atalho encerraram a demonstração e que o cursor se moveu nos modos absoluto e relativo. A janela identificou os cliques, e a página de teste registrou os quatro sentidos de rolagem gerados pela função do projeto. No Bloco de Notas, a função executar_teclado digitou a frase completa e selecionou os 14 caracteres com Ctrl + A.
+
+As funções de validação aceitaram os pedidos válidos e recusaram os casos inválidos testados. No teste de teclado, o programa processou um pedido válido após recusar o anterior.
 
 A próxima etapa é integrar as funções locais aos pedidos recebidos do controlador e testar a sessão entre dois computadores. Nesse teste, falta conferir a execução dos pedidos de movimento, clique, rolagem e teclado, a exibição do endereço real após a autenticação, o envio de uma resposta de erro pelo protocolo do grupo e o encerramento da sessão e do agente pelo atalho local.
