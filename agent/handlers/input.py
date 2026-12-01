@@ -80,6 +80,38 @@ def validar_teclado(args):
 
     return "combo", teclas
 
+def executar_teclado(args):
+    from contextlib import ExitStack
+    from time import sleep
+    from pynput.keyboard import Controller, Key, KeyCode
+
+    tipo, conteudo = validar_teclado(args)
+    teclado = Controller()
+
+    if tipo == "text":
+        for caractere in conteudo:
+            teclado.type(caractere)
+            sleep(0.15)
+        return
+
+    teclas = []
+    for nome in conteudo:
+        nome = nome.strip().lower()
+        if nome == "ctrl":
+            tecla = Key.ctrl_l
+        elif len(nome) == 1 and nome.isascii() and nome.isalnum():
+            tecla = KeyCode.from_vk(ord(nome.upper()))
+        else:
+            tecla = Key.__members__.get(nome)
+            if tecla is None:
+                raise ValueError(f"Tecla desconhecida na combinação: {nome}")
+        teclas.append(tecla)
+
+    with ExitStack() as pressionadas:
+        for tecla in teclas[:-1]:
+            pressionadas.enter_context(teclado.pressed(tecla))
+        teclado.tap(teclas[-1])
+
 def mover_mouse(args):
     import ctypes
     from ctypes import wintypes
