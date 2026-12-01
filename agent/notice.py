@@ -4,7 +4,13 @@ import tkinter as tk
 import sys
 from ctypes import wintypes
 from tkinter import ttk
-from agent.main import AgentServer
+from agent.main import ActionError, AgentServer
+from agent.handlers.input import (
+    clicar_mouse,
+    executar_teclado,
+    mover_mouse,
+    rolar_mouse,
+)
 
 encerrar = threading.Event()
 falha_no_atalho = threading.Event()
