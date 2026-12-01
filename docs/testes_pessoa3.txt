@@ -4,7 +4,7 @@ Registro dos testes locais — Pessoa 3
 
 Ao iniciar o programa sem informar um endereço, a janela exibiu “Aguardando conexão — Trabalho de SO”. Depois, informei o endereço de teste 192.0.2.25 para simular uma sessão ativa. A janela mostrou a mensagem “Esta máquina está sob controle remoto — Trabalho de SO” e, logo abaixo, o endereço informado.
 
-Enquanto eu digitava no Bloco de Notas, o aviso permaneceu visível. Testei o encerramento pelo botão “Encerrar demonstração” e pelo atalho Ctrl + Shift + F9. O atalho funcionou mesmo com o Bloco de Notas em uso. Confirmei que o programa encerrou quando o terminal voltou a aceitar comandos.
+Enquanto eu digitava no Bloco de Notas, o aviso permaneceu visível. Testei o encerramento pelo botão “Encerrar demonstração” e pelo atalho Ctrl + Shift + F9. O atalho funcionou mesmo com o Bloco de Notas em uso. Confirmei o encerramento quando o terminal voltou a aceitar comandos.
 
 2. Movimento do mouse e validação das coordenadas
 
@@ -18,11 +18,23 @@ Testei a função validar_movimento com três pedidos. Com x=840, y=410 e abs=Tr
 
 Cliquei na área de teste com os botões esquerdo, direito e do meio. A janela identificou cada botão. Ao pressionar a rodinha duas vezes rapidamente, apareceu a mensagem “Clique duplo com o botão do meio”.
 
-Na rolagem vertical, a janela indicou quando girei a rodinha para cima e para baixo. Também usei os botões da interface para gerar eventos de clique e rolagem e conferi as mensagens exibidas. Na rolagem horizontal, a faixa mostrava inicialmente os números de 1 a 5. Ao clicar em “Rolar para a direita”, passou a mostrar de 2 a 6. Ao clicar em “Rolar para a esquerda”, voltou a mostrar de 1 a 5.
+Na rolagem vertical, a janela indicou quando girei a rodinha para cima e para baixo. Também usei os botões da interface para gerar cliques e rolagem e conferi as mensagens exibidas. Na rolagem horizontal, a faixa mostrava inicialmente os números de 1 a 5. Ao clicar em “Rolar para a direita”, passou a mostrar de 2 a 6. Ao clicar em “Rolar para a esquerda”, voltou a mostrar de 1 a 5.
 
-A função validar_clique aceitou button='left' e double=True, que representam um clique duplo com o botão esquerdo. Quando informei button='outro', ela recusou o pedido e indicou os valores aceitos: left, right e middle. Quando informei double='sim', a função indicou que o campo aceita apenas True ou False.
+A função validar_clique aceitou button='left' e double=True, que representam um clique duplo com o botão esquerdo. Quando informei button='outro', ela recusou o pedido e indicou os três valores aceitos (left, right e middle). Quando informei double='sim', a função indicou que o campo aceita apenas True ou False.
 
-A função validar_rolagem aceitou dx=0 e dy=120 e retornou (0, 120). Ao repetir o teste com dy='120' em formato de texto, recebi a mensagem de que dx e dy devem ser números inteiros.
+A função validar_rolagem aceitou dx=0 e dy=120 e retornou (0, 120). Ao repetir o teste com dy='120' em formato de texto, recebi a mensagem “Os campos dx e dy devem ser números inteiros.”
+
+3.1. Execução da rolagem pela função rolar_mouse no Windows
+
+Testei a função rolar_mouse de agent/handlers/input.py nos quatro sentidos. Para cada teste, executei a função pelo terminal do projeto e, durante a espera de oito segundos, cliquei na área branca da página teste_rolagem.html. A página exibiu os valores horizontal e vertical do evento recebido.
+
+Sentido    Argumentos da função    Horizontal na página    Vertical na página
+Direita    dx=120,  dy=0                    100                     0
+Esquerda   dx=-120, dy=0                   -100                     0
+Cima       dx=0,    dy=120                    0                  -100
+Baixo      dx=0,    dy=-120                   0                   100
+
+Nos quatro testes, a página registrou a rolagem no sentido esperado. Ao rolar na horizontal, o valor vertical permaneceu em zero. Ao rolar na vertical, o valor horizontal permaneceu em zero. Na página, a rolagem para cima apareceu com valor negativo e a rolagem para baixo, com valor positivo.
 
 4. Digitação, combinação de teclas e tratamento de erros
 
@@ -34,6 +46,6 @@ No arquivo teste_erro_teclado.py, coloquei dois pedidos em sequência. O primeir
 
 Resultado dos testes
 
-No protótipo local, confirmei a visibilidade do aviso, o encerramento pelo atalho, o cálculo das coordenadas e a identificação das ações de mouse e teclado na janela. As funções de validação aceitaram os exemplos válidos e recusaram os casos inválidos testados. No teste de teclado, o programa também conseguiu processar um pedido válido após uma falha.
+No computador local, confirmei que o aviso permaneceu visível, que o botão e o atalho encerraram a demonstração e que o cursor se moveu nos modos absoluto e relativo. A janela identificou as ações de mouse e teclado, e a página de teste registrou os quatro sentidos de rolagem gerados pela função do projeto. As funções de validação aceitaram os pedidos válidos e recusaram os casos inválidos testados. No teste de teclado, o programa processou um pedido válido após recusar o anterior.
 
-Ainda falta implementar no agente a execução das ações solicitadas pelo controlador. Na integração entre os dois computadores, será necessário verificar essas ações, a exibição do endereço real após a autenticação, o envio da resposta de erro pelo protocolo do grupo e o encerramento da sessão e do agente pelo atalho local.
+A próxima etapa é integrar as funções locais aos pedidos recebidos do controlador e testar a sessão entre dois computadores. Nesse teste, falta conferir a execução dos pedidos de movimento, clique, rolagem e teclado, a exibição do endereço real após a autenticação, o envio de uma resposta de erro pelo protocolo do grupo e o encerramento da sessão e do agente pelo atalho local.
