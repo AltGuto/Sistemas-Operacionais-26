@@ -30,6 +30,17 @@ def validar_rolagem(args):
 
     return dx, dy
 
+def rolar_mouse(args):
+    import ctypes
+
+    dx, dy = validar_rolagem(args)
+    mouse_event = ctypes.windll.user32.mouse_event
+
+    if dx:
+        mouse_event(0x01000, 0, 0, dx, 0)  # Rolagem horizontal
+    if dy:
+        mouse_event(0x00800, 0, 0, dy, 0)  # Rolagem vertical
+
 def validar_movimento(args):
     if not isinstance(args, dict):
         raise ValueError("Os argumentos do movimento devem ser um dicionário.")
@@ -88,3 +99,16 @@ def mover_mouse(args):
 
     if not ctypes.windll.user32.SetCursorPos(destino_x, destino_y):
         raise ctypes.WinError()
+
+def clicar_mouse(args):
+    from pynput.mouse import Button, Controller
+
+    botao, duplo = validar_clique(args)
+    botoes = {
+        "left": Button.left,
+        "right": Button.right,
+        "middle": Button.middle,
+    }
+
+    quantidade = 2 if duplo else 1
+    Controller().click(botoes[botao], quantidade)        
