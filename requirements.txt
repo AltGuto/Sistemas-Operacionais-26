@@ -1,0 +1,5 @@
+# Protocolo, TLS, autenticação, logs e interfaces usam só a biblioteca padrão.
+# cryptography: usado apenas para gerar o certificado do agente (security/tls.py).
+cryptography>=44
+# pynput: clique do mouse e teclado da Pessoa 3 (agent/handlers/input.py).
+pynput
