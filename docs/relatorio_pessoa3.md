@@ -1,0 +1,9 @@
+## Controle de mouse e teclado, consentimento e transparência
+
+O mouse e o teclado fazem parte do subsistema de entrada do sistema operacional. Para estudar seu funcionamento, desenvolvi um protótipo em Python com Tkinter e testei como a janela responde a movimentos, cliques, rolagem, digitação e combinações de teclas. No movimento absoluto, o cursor foi até um ponto definido na janela. No movimento relativo, ele avançou 20 pixels para a direita a partir da posição do clique.
+
+Também testei a validação dos pedidos de entrada. Por exemplo, um pedido de teclado pode conter um texto para digitação ou uma combinação de teclas. Quando enviei os dois campos no mesmo pedido, o programa informou o motivo da recusa e continuou funcionando. Na mesma execução, ele conseguiu analisar o pedido válido seguinte.
+
+Para que a pessoa perceba quando o controle está ativo, desenvolvi um aviso que permanece visível mesmo durante o uso de outro aplicativo. No teste local, a janela exibiu “Aguardando conexão — Trabalho de SO” enquanto aguardava. Ao simular uma sessão, ela mostrou “Esta máquina está sob controle remoto — Trabalho de SO” e o endereço de teste do controlador. Enquanto eu digitava no Bloco de Notas, consegui encerrar o protótipo pelo atalho Ctrl + Shift + F9, sem precisar clicar no aviso.
+
+O agente foi preparado para receber pedidos de movimento, clique, rolagem e teclado após a autenticação. As funções foram testadas localmente no Windows. No teste de encerramento, tanto o botão quanto o atalho Ctrl + Shift + F9 fecharam a janela e o servidor local. O aviso foi ligado aos eventos de autenticação e desconexão. A confirmação do endereço real do controlador, a execução dos pedidos pela rede e o encerramento de uma sessão ativa serão verificados no teste integrado entre dois computadores.
