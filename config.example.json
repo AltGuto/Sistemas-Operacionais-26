@@ -1,0 +1,21 @@
+{
+  "_comentario": "Exemplo SEM segredo. Gere o config.json real com: python -m security.auth gerar-config. O config.json fica fora do Git.",
+  "token": "TROQUE-ESTE-VALOR-rode-python-m-security.auth-gerar-config",
+  "agent": {
+    "host": "127.0.0.1",
+    "port": 5000,
+    "cert_file": "certs/agent.crt",
+    "key_file": "certs/agent.key",
+    "log_file": "logs/agent.log",
+    "timeout": 5.0
+  },
+  "controller": {
+    "host": "127.0.0.1",
+    "port": 5000,
+    "agent_cert": "certs/agent.crt",
+    "download_dir": "downloads",
+    "server_name": "agente-so",
+    "log_file": "logs/controller.log",
+    "timeout": 5.0
+  }
+}
